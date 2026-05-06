@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script>
+window.onload = gestoreLoad
+
+function gestoreLoad(){
+let listaY = []
+async function cerca() {
+
+  const url = `https://api.nobelprize.org/v1/prize.json`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+  
+  
+
+  console.log(data.prizes.length)
+
+ for (let i = 0; i < data.prizes.length; i++) {
+
+   
+}
+
+listaY.push(data.prizes[0].year)
+//let nodoSelect1 = document.getElementById("slc1")
+let indice = 0
+
+let index = 0
+
+for (let i = 0; i < data.prizes.length-500; i++) {
+  let presente = false
+   
+   for(let j = 0; j < listaY.length; j++) {
+
+
+     if (data.prizes[i].year == listaY[j]) {
+
+      presente = true
+        break;    
+
+         
+}}
+
+ 
+if(!presente) {
+listaY.push(data.prizes[i].year)
+trovato = false
+}
+
+}
+console.log(listaY)
+let nodoSlc = document.getElementById("slc")
+for (let i = 0; i < listaY.length; i++) {
+
+   console.log(listaY + "." + i)
+  let nodoOption = document.createElement("option")
+   nodoOption.textContent = listaY[i]
+   nodoOption.value = listaY[i]
+   nodoSlc.appendChild(nodoOption)
+
+
+
+
+}
+function rimuoviFigli(element) {
+  while (element.firstChild) {
+    element.removeChild(element.firstChild);
+  }
+}
+nodoSlc.onchange = vincitori
+function vincitori(){
+
+let anno = nodoSlc.value
+
+let nodoResult = document.getElementById("result")
+rimuoviFigli(nodoResult)
+for (let i = 0; i <  data.prizes.length; i++) {
+
+if (data.prizes[i].year == anno){
+let nodoTit = document.createElement("h3")
+nodoTit.textContent = data.prizes[i].category
+nodoResult.appendChild(nodoTit)
+let nodoUl = document.createElement("ul")
+for (let j = 0; j < data.prizes[i].laureates.length; j++) {
+let nodoLi = document.createElement("li")
+nodoLi.textContent = data.prizes[i].laureates[j].surname
+nodoUl.appendChild(nodoLi)
+
+
+}
+nodoResult.appendChild(nodoUl)
+}
+
+
+
+}
+
+}
+
+}
+cerca();
+
+
+
+
+
+
+}
+
+
+</script>
+</head>
+<body>
+    <h1>Premi nobel</h1>
+    <select id = "slc"></select>
+<hr>
+<div id ="result"></div>
+
+</body>
+</html>
